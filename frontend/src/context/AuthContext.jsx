@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  const login = async (email, password, role) => {
+  const login = async (email, password, role = 'student') => {
     const response = await authService.login({ email, password, role });
     const userData = response.data.user;
     setUser(userData);

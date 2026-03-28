@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import Login from './pages/Login';
-import Register from './pages/Register';
+import Landing from './pages/Landing';
 import StudentDashboard from './pages/StudentDashboard';
 import EmployeeDashboard from './pages/EmployeeDashboard';
 import StudentProfile from './pages/StudentProfile';
@@ -11,7 +10,9 @@ const ProtectedRoute = ({ children, allowedRole }) => {
   const { isAuthenticated, user, loading } = useAuth();
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <div className="min-h-screen bg-[#F4F2EE] flex items-center justify-center">
+      <div className="text-[#666666]">Loading...</div>
+    </div>;
   }
 
   if (!isAuthenticated) {
@@ -29,25 +30,19 @@ const AppRoutes = () => {
   const { isAuthenticated, user, loading } = useAuth();
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <div className="min-h-screen bg-[#F4F2EE] flex items-center justify-center">
+      <div className="text-[#666666]">Loading...</div>
+    </div>;
   }
 
   return (
     <Routes>
       <Route
-        path="/login"
+        path="/"
         element={
           isAuthenticated
             ? <Navigate to={user?.role === 'student' ? '/student' : '/employee'} replace />
-            : <Login />
-        }
-      />
-      <Route
-        path="/register"
-        element={
-          isAuthenticated
-            ? <Navigate to={user?.role === 'student' ? '/student' : '/employee'} replace />
-            : <Register />
+            : <Landing />
         }
       />
       <Route
@@ -82,8 +77,7 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       />
-      <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };

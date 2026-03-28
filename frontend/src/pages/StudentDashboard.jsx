@@ -101,7 +101,6 @@ const StudentDashboard = () => {
     try {
       await studentService.applyForJob(jobId);
       await loadData();
-      alert('Applied successfully!');
     } catch (err) {
       alert(err.response?.data?.error || 'Failed to apply');
     } finally {
@@ -123,9 +122,9 @@ const StudentDashboard = () => {
   };
 
   const getMatchColor = (percentage) => {
-    if (percentage >= 70) return 'bg-[#057642]';
-    if (percentage >= 40) return 'bg-[#E7A33E]';
-    return 'bg-[#D4380D]';
+    if (percentage >= 70) return 'bg-[#378ADD]';
+    if (percentage >= 40) return 'bg-[#85B7EB]';
+    return 'bg-[#185FA5]';
   };
 
   if (loading) {
@@ -150,14 +149,14 @@ const StudentDashboard = () => {
         <div className="max-w-[1128px] mx-auto px-4">
           <div className="flex justify-between items-center h-14">
             <div className="flex items-center gap-4">
-              <h1 className="text-2xl font-bold text-[#0A66C2]">in</h1>
+              <h1 className="text-xl font-bold text-[#378ADD]">Career Connect</h1>
               <div className="relative">
                 <input
                   type="text"
                   placeholder="Search jobs, skills, companies..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-[#EEF3F8] border-none rounded-md py-2 px-4 pr-10 w-80 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]"
+                  className="bg-[#E6F1FB] border-none rounded-md py-2 px-4 pr-10 w-80 focus:outline-none focus:ring-2 focus:ring-[#378ADD]"
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666]">🔍</span>
               </div>
@@ -165,12 +164,12 @@ const StudentDashboard = () => {
             <div className="flex items-center gap-6">
               <button
                 onClick={() => navigate('/student/profile')}
-                className="text-sm text-[#666666] hover:text-[#0A66C2]"
+                className="text-sm text-[#666666] hover:text-[#378ADD]"
               >
                 My Profile
               </button>
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#EFEFEF] rounded-full flex items-center justify-center text-sm font-semibold text-[#666666]">
+                <div className="w-8 h-8 bg-[#85B7EB] rounded-full flex items-center justify-center text-sm font-semibold text-white">
                   {user?.name?.charAt(0)}
                 </div>
                 <span className="text-sm text-[#666666]">
@@ -179,7 +178,7 @@ const StudentDashboard = () => {
               </div>
               <button
                 onClick={logout}
-                className="text-sm text-[#666666] hover:text-[#0A66C2]"
+                className="text-sm text-[#666666] hover:text-[#378ADD]"
               >
                 Sign Out
               </button>
@@ -197,8 +196,8 @@ const StudentDashboard = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition ${
                   activeTab === tab.id
-                    ? 'text-[#0A66C2] border-[#0A66C2]'
-                    : 'text-[#666666] border-transparent hover:text-[#0A66C2]'
+                    ? 'text-[#378ADD] border-[#378ADD]'
+                    : 'text-[#666666] border-transparent hover:text-[#378ADD]'
                 }`}
               >
                 {tab.label}
@@ -216,19 +215,19 @@ const StudentDashboard = () => {
                   placeholder="Filter by skills..."
                   value={filters.skills}
                   onChange={(e) => setFilters({ ...filters, skills: e.target.value })}
-                  className="flex-1 min-w-[200px] p-3 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#0A66C2]"
+                  className="flex-1 min-w-[200px] p-3 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#378ADD]"
                 />
                 <input
                   type="text"
                   placeholder="Location"
                   value={filters.location}
                   onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-                  className="w-48 p-3 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#0A66C2]"
+                  className="w-48 p-3 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#378ADD]"
                 />
                 <select
                   value={filters.type}
                   onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-                  className="p-3 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#0A66C2] bg-white"
+                  className="p-3 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#378ADD] bg-white"
                 >
                   <option value="">Job Type</option>
                   <option value="full-time">Full-time</option>
@@ -237,7 +236,7 @@ const StudentDashboard = () => {
                 </select>
                 <button
                   onClick={handleFilter}
-                  className="bg-[#0A66C2] text-white px-6 py-3 rounded-md font-medium hover:bg-[#004182] transition"
+                  className="bg-[#378ADD] text-white px-6 py-3 rounded-md font-medium hover:bg-[#185FA5] transition"
                 >
                   Search
                 </button>
@@ -259,7 +258,7 @@ const StudentDashboard = () => {
                     >
                       <div className="flex justify-between">
                         <div className="flex-1">
-                          <h3 className="text-lg font-semibold text-[#0A66C2]">{job.title}</h3>
+                          <h3 className="text-lg font-semibold text-[#378ADD]">{job.title}</h3>
                           <p className="text-[#00000099] text-sm">{job.company}</p>
                           <div className="flex items-center gap-4 text-sm text-[#666666] mt-2">
                             <span>{job.location}</span>
@@ -271,7 +270,7 @@ const StudentDashboard = () => {
                             {job.skills.map((skill, i) => (
                               <span
                                 key={i}
-                                className="bg-[#EBF4FC] text-[#0A66C2] px-2 py-1 rounded-md text-xs font-medium"
+                                className="bg-[#E6F1FB] text-[#185FA5] px-2 py-1 rounded-md text-xs font-medium"
                               >
                                 {skill}
                               </span>
@@ -283,8 +282,8 @@ const StudentDashboard = () => {
                             onClick={() => handleBookmark(job.id, isBookmarked)}
                             className={`p-2 rounded-md border transition ${
                               isBookmarked
-                                ? 'bg-[#0A66C2] text-white border-[#0A66C2]'
-                                : 'bg-white text-[#0A66C2] border-[#0A66C2] hover:bg-[#EBF4FC]'
+                                ? 'bg-[#378ADD] text-white border-[#378ADD]'
+                                : 'bg-white text-[#378ADD] border-[#378ADD] hover:bg-[#E6F1FB]'
                             }`}
                           >
                             {isBookmarked ? '★ Saved' : '☆ Save'}
@@ -297,8 +296,8 @@ const StudentDashboard = () => {
                           disabled={hasApplied || applying === job.id}
                           className={`px-6 py-2 rounded-full font-medium transition ${
                             hasApplied
-                              ? 'bg-[#057642] text-white'
-                              : 'bg-[#0A66C2] text-white hover:bg-[#004182]'
+                              ? 'bg-[#378ADD] text-white'
+                              : 'bg-[#378ADD] text-white hover:bg-[#185FA5]'
                           } disabled:opacity-50`}
                         >
                           {hasApplied ? '✓ Applied' : applying === job.id ? 'Applying...' : 'Apply'}
@@ -335,7 +334,7 @@ const StudentDashboard = () => {
                             {job.matchPercentage}% match
                           </span>
                         </div>
-                        <h3 className="text-lg font-semibold text-[#0A66C2]">{job.title}</h3>
+                        <h3 className="text-lg font-semibold text-[#378ADD]">{job.title}</h3>
                         <p className="text-[#00000099] text-sm">{job.company}</p>
                         <div className="flex items-center gap-4 text-sm text-[#666666] mt-2">
                           <span>{job.location}</span>
@@ -346,7 +345,7 @@ const StudentDashboard = () => {
                           {job.skills.map((skill, i) => (
                             <span
                               key={i}
-                              className="bg-[#EBF4FC] text-[#0A66C2] px-2 py-1 rounded-md text-xs font-medium"
+                              className="bg-[#E6F1FB] text-[#185FA5] px-2 py-1 rounded-md text-xs font-medium"
                             >
                               {skill}
                             </span>
@@ -360,8 +359,8 @@ const StudentDashboard = () => {
                         disabled={hasApplied}
                         className={`px-6 py-2 rounded-full font-medium transition ${
                           hasApplied
-                            ? 'bg-[#057642] text-white'
-                            : 'bg-[#0A66C2] text-white hover:bg-[#004182]'
+                            ? 'bg-[#378ADD] text-white'
+                            : 'bg-[#378ADD] text-white hover:bg-[#185FA5]'
                         }`}
                       >
                         {hasApplied ? '✓ Applied' : 'Easy Apply'}
@@ -386,7 +385,7 @@ const StudentDashboard = () => {
                   >
                     <div className="flex justify-between items-center">
                       <div>
-                        <h3 className="font-semibold text-[#0A66C2]">{app.job?.title}</h3>
+                        <h3 className="font-semibold text-[#378ADD]">{app.job?.title}</h3>
                         <p className="text-[#00000099] text-sm">{app.job?.company}</p>
                         <p className="text-[#666666] text-xs mt-1">
                           Applied {new Date(app.appliedAt).toLocaleDateString()}
@@ -395,13 +394,13 @@ const StudentDashboard = () => {
                       <span
                         className={`px-3 py-1 rounded-full text-sm font-medium ${
                           app.status === 'Pending'
-                            ? 'bg-[#FEF3CD] text-[#856404]'
+                            ? 'bg-[#E6F1FB] text-[#185FA5]'
                             : app.status === 'Reviewed'
-                            ? 'bg-[#D4EDDA] text-[#155724]'
-                            : app.status === 'Interview'
                             ? 'bg-[#CCE5FF] text-[#004085]'
+                            : app.status === 'Interview'
+                            ? 'bg-[#85B7EB] text-white'
                             : app.status === 'Accepted'
-                            ? 'bg-[#D4EDDA] text-[#155724]'
+                            ? 'bg-[#378ADD] text-white'
                             : 'bg-[#F8D7DA] text-[#721C24]'
                         }`}
                       >
@@ -425,7 +424,7 @@ const StudentDashboard = () => {
                     key={job.id}
                     className="border border-[#E0E0E0] rounded-lg p-5"
                   >
-                    <h3 className="font-semibold text-[#0A66C2]">{job.title}</h3>
+                    <h3 className="font-semibold text-[#378ADD]">{job.title}</h3>
                     <p className="text-[#00000099] text-sm">{job.company}</p>
                     <div className="flex gap-4 text-sm text-[#666666] mt-2">
                       <span>{job.location}</span>
@@ -434,7 +433,7 @@ const StudentDashboard = () => {
                     </div>
                     <button
                       onClick={() => handleBookmark(job.id, true)}
-                      className="mt-3 text-sm text-[#666666] hover:text-[#0A66C2]"
+                      className="mt-3 text-sm text-[#666666] hover:text-[#378ADD]"
                     >
                       Remove from saved
                     </button>
@@ -456,7 +455,7 @@ const StudentDashboard = () => {
                   {careerPath.currentSkills.map((skill, i) => (
                     <span
                       key={i}
-                      className="bg-[#D4EDDA] text-[#155724] px-3 py-1 rounded-full text-sm font-medium"
+                      className="bg-[#E6F1FB] text-[#185FA5] px-3 py-1 rounded-full text-sm font-medium"
                     >
                       {skill}
                     </span>
@@ -470,7 +469,7 @@ const StudentDashboard = () => {
                   {careerPath.suggestedSkills.map((skill, i) => (
                     <span
                       key={i}
-                      className="bg-[#FFF3CD] text-[#856404] px-3 py-1 rounded-full text-sm font-medium"
+                      className="bg-[#85B7EB] text-white px-3 py-1 rounded-full text-sm font-medium"
                     >
                       {skill}
                     </span>
@@ -483,12 +482,12 @@ const StudentDashboard = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {careerPath.careerPaths.map((path, i) => (
                     <div key={i} className="border border-[#E0E0E0] rounded-lg p-4">
-                      <h4 className="font-semibold text-[#0A66C2] mb-2">{path.title}</h4>
+                      <h4 className="font-semibold text-[#378ADD] mb-2">{path.title}</h4>
                       <div className="flex flex-wrap gap-1">
                         {path.skills.map((skill, j) => (
                           <span
                             key={j}
-                            className="bg-[#EBF4FC] text-[#0A66C2] px-2 py-0.5 rounded text-xs"
+                            className="bg-[#E6F1FB] text-[#185FA5] px-2 py-0.5 rounded text-xs"
                           >
                             {skill}
                           </span>

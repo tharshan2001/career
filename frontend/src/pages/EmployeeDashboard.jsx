@@ -47,21 +47,9 @@ const EmployeeDashboard = () => {
       if (selectedJob) {
         loadApplicants(selectedJob.id);
       }
-      alert('Status updated!');
     } catch (err) {
       alert('Failed to update status');
     }
-  };
-
-  const getStatusColor = (status) => {
-    const colors = {
-      Pending: 'bg-[#FEF3CD] text-[#856404]',
-      Reviewed: 'bg-[#D4EDDA] text-[#155724]',
-      Interview: 'bg-[#CCE5FF] text-[#004085]',
-      Accepted: 'bg-[#D4EDDA] text-[#155724]',
-      Rejected: 'bg-[#F8D7DA] text-[#721C24]',
-    };
-    return colors[status] || 'bg-gray-100 text-gray-600';
   };
 
   if (loading) {
@@ -78,25 +66,25 @@ const EmployeeDashboard = () => {
         <div className="max-w-[1128px] mx-auto px-4">
           <div className="flex justify-between items-center h-14">
             <div className="flex items-center gap-4">
-              <h1 className="text-2xl font-bold text-[#0A66C2]">in</h1>
+              <h1 className="text-xl font-bold text-[#378ADD]">Career Connect</h1>
               <span className="text-sm text-[#666666]">Recruiter</span>
             </div>
             <div className="flex items-center gap-6">
               <button
                 onClick={() => navigate('/employee/profile')}
-                className="text-sm text-[#666666] hover:text-[#0A66C2]"
+                className="text-sm text-[#666666] hover:text-[#378ADD]"
               >
                 My Profile
               </button>
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#EFEFEF] rounded-full flex items-center justify-center text-sm font-semibold text-[#666666]">
+                <div className="w-8 h-8 bg-[#85B7EB] rounded-full flex items-center justify-center text-sm font-semibold text-white">
                   {user?.name?.charAt(0)}
                 </div>
                 <span className="text-sm text-[#666666]">{user?.name}</span>
               </div>
               <button
                 onClick={logout}
-                className="text-sm text-[#666666] hover:text-[#0A66C2]"
+                className="text-sm text-[#666666] hover:text-[#378ADD]"
               >
                 Sign Out
               </button>
@@ -124,7 +112,7 @@ const EmployeeDashboard = () => {
                         onClick={() => handleJobSelect(job)}
                         className={`p-3 rounded-md cursor-pointer transition ${
                           selectedJob?.id === job.id
-                            ? 'bg-[#EBF4FC] border border-[#0A66C2]'
+                            ? 'bg-[#E6F1FB] border border-[#378ADD]'
                             : 'hover:bg-[#F4F2EE] border border-transparent'
                         }`}
                       >
@@ -132,7 +120,7 @@ const EmployeeDashboard = () => {
                         <div className="flex gap-3 text-xs text-[#666666] mt-1">
                           <span>{job.applicantCount} applicants</span>
                           {job.pendingCount > 0 && (
-                            <span className="text-[#E7A33E]">• {job.pendingCount} pending</span>
+                            <span className="text-[#85B7EB]">• {job.pendingCount} pending</span>
                           )}
                         </div>
                       </div>
@@ -166,11 +154,11 @@ const EmployeeDashboard = () => {
                             <div className="flex justify-between items-start">
                               <div className="flex-1">
                                 <div className="flex items-center gap-2">
-                                  <div className="w-10 h-10 bg-[#EBF4FC] rounded-full flex items-center justify-center text-[#0A66C2] font-semibold">
+                                  <div className="w-10 h-10 bg-[#85B7EB] rounded-full flex items-center justify-center text-white font-semibold">
                                     {applicant.student?.name?.charAt(0)}
                                   </div>
                                   <div>
-                                    <h3 className="font-semibold text-[#0A66C2]">
+                                    <h3 className="font-semibold text-[#378ADD]">
                                       {applicant.student?.name}
                                     </h3>
                                     <p className="text-[#00000099] text-sm">
@@ -182,7 +170,7 @@ const EmployeeDashboard = () => {
                                   {applicant.student?.skills?.map((skill, i) => (
                                     <span
                                       key={i}
-                                      className="bg-[#EBF4FC] text-[#0A66C2] px-2 py-0.5 rounded text-xs"
+                                      className="bg-[#E6F1FB] text-[#185FA5] px-2 py-0.5 rounded text-xs"
                                     >
                                       {skill}
                                     </span>
@@ -197,7 +185,17 @@ const EmployeeDashboard = () => {
                                 onChange={(e) =>
                                   handleStatusUpdate(applicant.id, e.target.value)
                                 }
-                                className={`px-3 py-1 rounded-full text-sm font-medium cursor-pointer border-0 ${getStatusColor(applicant.status)}`}
+                                className={`px-3 py-1 rounded-full text-sm font-medium cursor-pointer border-0 ${
+                                  applicant.status === 'Pending'
+                                    ? 'bg-[#E6F1FB] text-[#185FA5]'
+                                    : applicant.status === 'Reviewed'
+                                    ? 'bg-[#CCE5FF] text-[#004085]'
+                                    : applicant.status === 'Interview'
+                                    ? 'bg-[#85B7EB] text-white'
+                                    : applicant.status === 'Accepted'
+                                    ? 'bg-[#378ADD] text-white'
+                                    : 'bg-[#F8D7DA] text-[#721C24]'
+                                }`}
                               >
                                 <option value="Pending">Pending</option>
                                 <option value="Reviewed">Reviewed</option>

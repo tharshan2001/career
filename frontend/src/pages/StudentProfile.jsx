@@ -101,20 +101,20 @@ const StudentProfile = () => {
         <div className="max-w-[900px] mx-auto px-4">
           <div className="flex justify-between items-center h-14">
             <div className="flex items-center gap-4">
-              <h1 className="text-2xl font-bold text-[#0A66C2]">in</h1>
+              <h1 className="text-xl font-bold text-[#378ADD]">Career Connect</h1>
               <span className="text-[#666666]">|</span>
               <span className="text-sm text-[#666666]">Profile</span>
             </div>
             <div className="flex items-center gap-4">
               <button
                 onClick={() => navigate('/student')}
-                className="text-sm text-[#0A66C2] hover:underline"
+                className="text-sm text-[#378ADD] hover:underline"
               >
                 ← Back to Jobs
               </button>
               <button
                 onClick={logout}
-                className="text-sm text-[#666666] hover:text-[#0A66C2]"
+                className="text-sm text-[#666666] hover:text-[#378ADD]"
               >
                 Sign Out
               </button>
@@ -125,12 +125,12 @@ const StudentProfile = () => {
 
       <div className="max-w-[900px] mx-auto px-4 py-6">
         <div className="bg-white rounded-lg shadow-sm border border-[#E0E0E0] overflow-hidden">
-          <div className="h-32 bg-gradient-to-r from-[#0A66C2] to-[#0077B5]"></div>
+          <div className="h-32 bg-gradient-to-r from-[#378ADD] to-[#85B7EB]"></div>
           
           <div className="px-6 pb-6">
             <div className="relative flex justify-between items-end -mt-12 mb-4">
               <div className="flex items-end gap-4">
-                <div className="w-24 h-24 bg-white rounded-lg border-4 border-white shadow-md flex items-center justify-center text-[#0A66C2] text-3xl font-bold">
+                <div className="w-24 h-24 bg-white rounded-lg border-4 border-white shadow-md flex items-center justify-center text-[#378ADD] text-3xl font-bold">
                   {profile?.name?.charAt(0)?.toUpperCase() || 'U'}
                 </div>
                 <div className="mb-2">
@@ -140,23 +140,21 @@ const StudentProfile = () => {
               </div>
               <button
                 onClick={() => setEditing(!editing)}
-                className="mb-2 px-4 py-2 border border-[#0A66C2] text-[#0A66C2] rounded-full text-sm font-medium hover:bg-[#EBF4FC] transition"
+                className="mb-2 px-4 py-2 border border-[#378ADD] text-[#378ADD] rounded-full text-sm font-medium hover:bg-[#E6F1FB] transition"
               >
                 {editing ? 'Cancel' : 'Edit Profile'}
               </button>
             </div>
 
             {message && (
-              <div className="bg-[#EBF4FC] text-[#0A66C2] p-3 rounded-md mb-4 text-sm">
+              <div className="bg-[#E6F1FB] text-[#185FA5] p-3 rounded-md mb-4 text-sm">
                 {message}
               </div>
             )}
 
             <div className="space-y-4">
               <div className="border-t border-[#E0E0E0] pt-4">
-                <h3 className="font-semibold text-[#1A1A1A] mb-3 flex items-center gap-2">
-                  <span>👤</span> About
-                </h3>
+                <h3 className="font-semibold text-[#1A1A1A] mb-3">About</h3>
                 
                 {editing ? (
                   <form onSubmit={handleSave} className="space-y-3">
@@ -166,7 +164,7 @@ const StudentProfile = () => {
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full p-2 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#0A66C2]"
+                        className="w-full p-2 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#378ADD]"
                       />
                     </div>
                     <div>
@@ -175,31 +173,27 @@ const StudentProfile = () => {
                         type="text"
                         value={formData.education}
                         onChange={(e) => setFormData({ ...formData, education: e.target.value })}
-                        className="w-full p-2 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#0A66C2]"
+                        className="w-full p-2 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#378ADD]"
                         placeholder="e.g., SLIIT, UOM"
                       />
                     </div>
-                    <div className="flex gap-2">
-                      <button
-                        type="submit"
-                        disabled={saving}
-                        className="px-4 py-2 bg-[#0A66C2] text-white rounded-md text-sm font-medium hover:bg-[#004182] transition disabled:opacity-50"
-                      >
-                        {saving ? 'Saving...' : 'Save Changes'}
-                      </button>
-                    </div>
+                    <button
+                      type="submit"
+                      disabled={saving}
+                      className="px-4 py-2 bg-[#378ADD] text-white rounded-md text-sm font-medium hover:bg-[#185FA5] transition disabled:opacity-50"
+                    >
+                      {saving ? 'Saving...' : 'Save Changes'}
+                    </button>
                   </form>
                 ) : (
-                  <div className="text-sm text-[#666666]">
+                  <p className="text-sm text-[#666666]">
                     {profile?.education || 'Add your education to help employers find you'}
-                  </div>
+                  </p>
                 )}
               </div>
 
               <div className="border-t border-[#E0E0E0] pt-4">
-                <h3 className="font-semibold text-[#1A1A1A] mb-3 flex items-center gap-2">
-                  <span>💼</span> Skills
-                </h3>
+                <h3 className="font-semibold text-[#1A1A1A] mb-3">Skills</h3>
                 
                 <div className="flex flex-wrap gap-2 mb-4">
                   {formData.skills.length === 0 ? (
@@ -208,7 +202,7 @@ const StudentProfile = () => {
                     formData.skills.map((skill, i) => (
                       <span
                         key={i}
-                        className="bg-[#EBF4FC] text-[#0A66C2] px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1"
+                        className="bg-[#E6F1FB] text-[#185FA5] px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1"
                       >
                         {skill}
                         <button
@@ -227,12 +221,12 @@ const StudentProfile = () => {
                     type="text"
                     value={newSkill}
                     onChange={(e) => setNewSkill(e.target.value)}
-                    className="flex-1 p-2 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#0A66C2] text-sm"
+                    className="flex-1 p-2 border border-[#E0E0E0] rounded-md focus:outline-none focus:border-[#378ADD] text-sm"
                     placeholder="Add a skill..."
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-[#0A66C2] text-white rounded-md text-sm font-medium hover:bg-[#004182] transition"
+                    className="px-4 py-2 bg-[#378ADD] text-white rounded-md text-sm font-medium hover:bg-[#185FA5] transition"
                   >
                     Add
                   </button>
@@ -245,7 +239,7 @@ const StudentProfile = () => {
                       <button
                         key={i}
                         onClick={() => setNewSkill(skill)}
-                        className="bg-[#F4F2EE] text-[#666666] px-2 py-0.5 rounded text-xs hover:bg-[#EBF4FC] hover:text-[#0A66C2] transition"
+                        className="bg-[#F4F2EE] text-[#666666] px-2 py-0.5 rounded text-xs hover:bg-[#E6F1FB] hover:text-[#378ADD] transition"
                       >
                         + {skill}
                       </button>
@@ -260,7 +254,7 @@ const StudentProfile = () => {
         <div className="mt-6 flex justify-center">
           <button
             onClick={() => navigate('/student')}
-            className="px-6 py-3 bg-[#0A66C2] text-white rounded-full font-medium hover:bg-[#004182] transition flex items-center gap-2"
+            className="px-6 py-3 bg-[#378ADD] text-white rounded-full font-medium hover:bg-[#185FA5] transition flex items-center gap-2"
           >
             View Jobs & Match
             <span>→</span>
