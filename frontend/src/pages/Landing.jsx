@@ -1,12 +1,12 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const LoginPopover = ({ isOpen, onClose, onSwitchToRegister }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('student');
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
   const { login } = useAuth();
@@ -16,19 +16,19 @@ const LoginPopover = ({ isOpen, onClose, onSwitchToRegister }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
     setLoading(true);
 
     try {
       const user = await login(email, password, role);
       onClose();
+      toast.success(`Welcome back, ${user.name}!`);
       if (user.role === 'student') {
         navigate('/student');
       } else {
         navigate('/employee');
       }
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed');
+      toast.error(err.response?.data?.error || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -46,12 +46,6 @@ const LoginPopover = ({ isOpen, onClose, onSwitchToRegister }) => {
               </svg>
             </button>
           </div>
-          
-          {error && (
-            <div className="bg-red-50 text-red-600 p-3 rounded-md mb-4 text-sm">
-              {error}
-            </div>
-          )}
           
           <form onSubmit={handleSubmit} className="space-y-3">
             <input
@@ -121,7 +115,6 @@ const RegisterPopover = ({ isOpen, onClose, onSwitchToLogin }) => {
     password: '',
     role: 'student',
   });
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
   const { register } = useAuth();
@@ -134,10 +127,9 @@ const RegisterPopover = ({ isOpen, onClose, onSwitchToLogin }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
 
     if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters');
+      toast.error('Password must be at least 6 characters');
       return;
     }
 
@@ -146,9 +138,9 @@ const RegisterPopover = ({ isOpen, onClose, onSwitchToLogin }) => {
     try {
       await register(formData);
       onClose();
-      alert('Account created! Please sign in.');
+      toast.success('Account created! Please sign in.');
     } catch (err) {
-      setError(err.response?.data?.error || 'Registration failed');
+      toast.error(err.response?.data?.error || 'Registration failed');
     } finally {
       setLoading(false);
     }
@@ -166,12 +158,6 @@ const RegisterPopover = ({ isOpen, onClose, onSwitchToLogin }) => {
               </svg>
             </button>
           </div>
-          
-          {error && (
-            <div className="bg-red-50 text-red-600 p-3 rounded-md mb-4 text-sm">
-              {error}
-            </div>
-          )}
           
           <form onSubmit={handleSubmit} className="space-y-3">
             <input

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { profileService } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +16,6 @@ const StudentProfile = () => {
   const [newSkill, setNewSkill] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState('');
   const [editing, setEditing] = useState(false);
 
   useEffect(() => {
@@ -41,14 +41,13 @@ const StudentProfile = () => {
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
-    setMessage('');
     try {
       await profileService.updateStudentProfile(formData);
-      setMessage('Profile saved successfully!');
+      toast.success('Profile saved!');
       await loadProfile();
       setEditing(false);
     } catch (err) {
-      setMessage(err.response?.data?.error || 'Failed to save profile');
+      toast.error(err.response?.data?.error || 'Failed to save profile');
     } finally {
       setSaving(false);
     }
@@ -62,9 +61,9 @@ const StudentProfile = () => {
       await profileService.addSkill(newSkill.trim());
       await loadProfile();
       setNewSkill('');
-      setMessage('Skill added!');
+      toast.success('Skill added!');
     } catch (err) {
-      setMessage(err.response?.data?.error || 'Failed to add skill');
+      toast.error(err.response?.data?.error || 'Failed to add skill');
     }
   };
 
@@ -72,9 +71,9 @@ const StudentProfile = () => {
     try {
       await profileService.removeSkill(skill);
       await loadProfile();
-      setMessage('Skill removed');
+      toast.success('Skill removed');
     } catch (err) {
-      setMessage(err.response?.data?.error || 'Failed to remove skill');
+      toast.error(err.response?.data?.error || 'Failed to remove skill');
     }
   };
 
@@ -145,12 +144,6 @@ const StudentProfile = () => {
                 {editing ? 'Cancel' : 'Edit Profile'}
               </button>
             </div>
-
-            {message && (
-              <div className="bg-[#E6F1FB] text-[#185FA5] p-3 rounded-md mb-4 text-sm">
-                {message}
-              </div>
-            )}
 
             <div className="space-y-4">
               <div className="border-t border-[#E0E0E0] pt-4">

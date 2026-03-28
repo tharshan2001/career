@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { studentService } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -101,8 +102,9 @@ const StudentDashboard = () => {
     try {
       await studentService.applyForJob(jobId);
       await loadData();
+      toast.success('Application submitted!');
     } catch (err) {
-      alert(err.response?.data?.error || 'Failed to apply');
+      toast.error(err.response?.data?.error || 'Failed to apply');
     } finally {
       setApplying(null);
     }
@@ -112,12 +114,14 @@ const StudentDashboard = () => {
     try {
       if (isBookmarked) {
         await studentService.removeBookmark(jobId);
+        toast.success('Removed from saved');
       } else {
         await studentService.bookmarkJob(jobId);
+        toast.success('Job saved!');
       }
       await loadData();
     } catch (err) {
-      alert(err.response?.data?.error || 'Failed to bookmark');
+      toast.error(err.response?.data?.error || 'Failed to bookmark');
     }
   };
 

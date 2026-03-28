@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { employeeService } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -47,8 +48,9 @@ const EmployeeDashboard = () => {
       if (selectedJob) {
         loadApplicants(selectedJob.id);
       }
+      toast.success('Status updated');
     } catch (err) {
-      alert('Failed to update status');
+      toast.error('Failed to update status');
     }
   };
 
